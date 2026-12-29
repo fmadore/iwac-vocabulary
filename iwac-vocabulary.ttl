@@ -21,13 +21,13 @@ iwac: a owl:Ontology ;
     dcterms:description "Vocabulary for the Islam West Africa Collection, covering AI processing provenance and sentiment analysis metadata"@en ;
     dcterms:description "Vocabulaire pour la Collection Islam Afrique de l'Ouest, couvrant la provenance du traitement IA et les métadonnées d'analyse de sentiment"@fr ;
     dcterms:created "2026-01-26"^^xsd:date ;
-    dcterms:modified "2026-11-27"^^xsd:date ;
+    dcterms:modified "2026-12-29"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0003-0959-2092> ;
     dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
     vann:preferredNamespacePrefix "iwac" ;
     vann:preferredNamespaceUri "https://islam.zmo.de/ontology/iwac#" ;
-    owl:versionIRI <https://raw.githubusercontent.com/fmadore/iwac-vocabulary/v1.7/iwac-vocabulary.ttl> ;
-    owl:versionInfo "1.7" .
+    owl:versionIRI <https://raw.githubusercontent.com/fmadore/iwac-vocabulary/v1.8/iwac-vocabulary.ttl> ;
+    owl:versionInfo "1.8" .
 
 # ============================================
 # AI PROVENANCE PROPERTIES
@@ -71,6 +71,14 @@ iwac:transcriptionModel a owl:ObjectProperty ;
     rdfs:label "Modèle IA - Transcription"@fr ;
     rdfs:comment "AI model used for audio/video transcription"@en ;
     rdfs:comment "Modèle d'IA utilisé pour la transcription audio/vidéo"@fr ;
+    rdfs:subPropertyOf prov:wasAttributedTo ;
+    rdfs:isDefinedBy iwac: .
+
+iwac:citationModel a owl:ObjectProperty ;
+    rdfs:label "AI Model - Citation Extraction"@en ;
+    rdfs:label "Modèle IA - Extraction de citations"@fr ;
+    rdfs:comment "AI model used to extract and reconcile bibliographic citations (bibo:cites)"@en ;
+    rdfs:comment "Modèle d'IA utilisé pour extraire et réconcilier les citations bibliographiques (bibo:cites)"@fr ;
     rdfs:subPropertyOf prov:wasAttributedTo ;
     rdfs:isDefinedBy iwac: .
 

@@ -6,7 +6,7 @@ RDF vocabulary for the [Islam West Africa Collection (IWAC)](https://islam.zmo.d
 
 This vocabulary provides properties for:
 
-- **AI Processing Provenance**: Track which AI models generated specific metadata (OCR, summaries, named entity recognition, transcriptions, authority descriptions)
+- **AI Processing Provenance**: Track which AI models generated specific metadata (OCR, summaries, named entity recognition, transcriptions, citation extraction, authority descriptions)
 - **Sentiment Analysis**: Store multi-model sentiment analysis results, one property set per annotator model, grouped under shared dimension super-properties
 
 ## Vocabulary Details
@@ -17,19 +17,19 @@ This vocabulary provides properties for:
 | **Prefix** | `iwac` |
 | **Format** | Turtle (.ttl) |
 | **Languages** | English, French |
-| **Version** | [1.7](https://github.com/fmadore/iwac-vocabulary/releases/tag/v1.7) (`owl:versionInfo`), modified 2026-11-27 — tagged; v1.6 is currently installed on `islam.zmo.de` and v1.5 is currently pinned at `/ontology/iwac` |
-| **Properties in this file** | **51** — 9 provenance + 6 abstract sentiment super-properties + 36 model-keyed sentiment |
-| **Properties installed on `islam.zmo.de`** | **93** (vocabulary 10) — v1.6 installed, read 2026-11-27 |
+| **Version** | [1.8](https://github.com/fmadore/iwac-vocabulary/releases/tag/v1.8) (`owl:versionInfo`), modified 2026-12-29 |
+| **Properties in this file** | **52** — 10 provenance + 6 abstract sentiment super-properties + 36 model-keyed sentiment |
+| **Properties installed on `islam.zmo.de`** | **100** (vocabulary 10) — v1.8 installed, read 2026-12-29 |
 
 > **The file will never converge with the live collection, and that is settled
 > rather than pending: Omeka does not remove a vocabulary property on update.**
 > An update applies additions only. The 2026-08-14 upload was read at the time as
 > Omeka *declining* to apply that round's deletions; it is simply what the
 > operation does. So the live vocabulary is a superset of this file and stays
-> one — 93 installed against 51 declared. The v1.4 upload added Qwen's six,
-> v1.5 added `iwac:descriptionModel`, and v1.6 added Claude Haiku 5.5's six,
-> each removing none of the 48 omitted terms; the v1.7 upload will add the six
-> abstract sentiment super-properties and likewise remove nothing.
+> one — 100 installed against 52 declared. The v1.4 upload added Qwen's six,
+> v1.5 added `iwac:descriptionModel`, v1.6 added Claude Haiku 5.5's six, v1.7
+> added the six abstract sentiment super-properties, and v1.8 added
+> `iwac:citationModel`, each removing none of the 48 omitted terms.
 >
 > Two consequences, and they pull in opposite directions:
 >
@@ -56,9 +56,9 @@ This vocabulary provides properties for:
 
 ## Properties
 
-### AI Provenance (9 properties)
+### AI Provenance (10 properties)
 
-Used as value annotations to document which AI model generated specific metadata values. All six `*Model` properties are `owl:ObjectProperty` (sub-properties of `prov:wasAttributedTo`) linking to an AI-model authority item on `islam.zmo.de`.
+Used as value annotations to document which AI model generated specific metadata values. All seven `*Model` properties are `owl:ObjectProperty` (sub-properties of `prov:wasAttributedTo`) linking to an AI-model authority item on `islam.zmo.de`.
 
 | Property | Type | Status | Description |
 |----------|------|--------|-------------|
@@ -67,6 +67,7 @@ Used as value annotations to document which AI model generated specific metadata
 | `iwac:descriptionModel` | `owl:ObjectProperty` | Active | AI model that drafted an authority record's `dcterms:description` (v1.5; written by `iwac-ai-pipelines/AI_authority_curation`) |
 | `iwac:nerModel` | `owl:ObjectProperty` | Active | AI model used for named entity recognition |
 | `iwac:transcriptionModel` | `owl:ObjectProperty` | Active | AI model used for audio/video transcription |
+| `iwac:citationModel` | `owl:ObjectProperty` | Active | AI model used to extract and reconcile bibliographic citations in `bibo:cites` (v1.8) |
 | `iwac:sentimentModel` | `owl:ObjectProperty` | Deprecated (`owl:deprecated true`) | Legacy AI model link for sentiment — see [Generation 2](#generation-2-2026-07-onwards--36-properties) |
 | `iwac:processingDate` | `owl:DatatypeProperty` (`xsd:date`) | Reserved | Date when AI processing was performed (not currently written by pipelines) |
 | `iwac:confidence` | `owl:DatatypeProperty` (`xsd:decimal`) | Reserved | Confidence score (0-1) (not currently written by pipelines) |
